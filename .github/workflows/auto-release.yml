@@ -1,0 +1,89 @@
+name: Auto Release
+
+# When a PR is merged into main, compute the next semantic version from the
+# conventional commits since the last tag, bump the version in code, create
+# the tag and trigger the Release workflow.
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  bump-and-release:
+    name: Bump version, tag & trigger release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Push with the default token; the release is triggered explicitly
+          # via workflow_dispatch (tag pushes from GITHUB_TOKEN do not chain).
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Determine next version from conventional commits
+        id: semver
+        run: |
+          LAST_TAG="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          if [ -z "$LAST_TAG" ]; then
+            # First release: use the version already declared in the build file.
+            VERSION="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)"
+          else
+            BASE_VERSION="${LAST_TAG#v}"
+            COMMITS="$(git log --pretty=%s "$LAST_TAG"..HEAD)"
+            if echo "$COMMITS" | grep -qE '^[a-z]+(\([^)]+\))?!:|BREAKING CHANGE'; then
+              BUMP=major
+            elif echo "$COMMITS" | grep -qE '^feat(\([^)]+\))?:'; then
+              BUMP=minor
+            else
+              BUMP=patch
+            fi
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
+            case "$BUMP" in
+              major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+              minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+              patch) PATCH=$((PATCH + 1)) ;;
+            esac
+            VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          fi
+
+          if git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null; then
+            echo "Tag v${VERSION} already exists — nothing to release."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Next version: $VERSION"
+
+      - name: Bump version in build.gradle.kts
+        if: steps.semver.outputs.skip == 'false'
+        run: |
+          VERSION="${{ steps.semver.outputs.version }}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
+          VERSION_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))
+          sed -i "s/versionCode = .*/versionCode = $VERSION_CODE/" app/build.gradle.kts
+          sed -i "s/versionName = .*/versionName = \"$VERSION\"/" app/build.gradle.kts
+
+      - name: Commit, tag and trigger release
+        if: steps.semver.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.semver.outputs.version }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/build.gradle.kts
+          git commit --allow-empty -m "chore(release): v${VERSION}"
+          git push origin main
+          git tag "v${VERSION}"
+          git push origin "v${VERSION}"
+          # Tag pushes from GITHUB_TOKEN do not trigger other workflows,
+          # so dispatch the release workflow explicitly.
+          gh workflow run release.yml --ref main -f version="$VERSION"
