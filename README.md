@@ -118,6 +118,12 @@ first release:
 | `KEY_ALIAS` | key alias, e.g. `tvbrave` |
 | `KEY_PASSWORD` | key password |
 
+> **Until these secrets exist, releases still publish** — the workflow signs
+> the APK with a cached CI fallback key (a generated debug keystore kept in the
+> Actions cache so the signature stays stable) and marks the release notes with
+> a warning. Configure the secrets and re-run the workflow to re-publish the
+> version signed with the official release key.
+
 Generate a keystore with **keytool** (JDK 17):
 
 ```bash
