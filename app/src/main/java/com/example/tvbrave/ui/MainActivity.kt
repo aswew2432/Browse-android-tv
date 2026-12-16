@@ -108,12 +108,17 @@ class MainActivity : AppCompatActivity() {
         // edited or the keyboard is open — retry later instead.
         if (addressBar.hasFocus() || isImeVisible() || menuOpen || settings.topBarAutoHide.not()) {
             if (settings.topBarAutoHide) {
-                handler.postDelayed(hideTopBarRunnable, TOP_BAR_AUTO_HIDE_MS)
+                scheduleHideTopBar()
             }
         } else {
             topBar.visibility = View.GONE
             updateBrowserInsets()
         }
+    }
+
+    private fun scheduleHideTopBar() {
+        handler.removeCallbacks(hideTopBarRunnable)
+        handler.postDelayed(hideTopBarRunnable, TOP_BAR_AUTO_HIDE_MS)
     }
 
     private lateinit var voiceSearch: VoiceSearchHelper
@@ -661,7 +666,7 @@ class MainActivity : AppCompatActivity() {
         updateBrowserInsets()
         handler.removeCallbacks(hideTopBarRunnable)
         if (settings.topBarAutoHide) {
-            handler.postDelayed(hideTopBarRunnable, TOP_BAR_AUTO_HIDE_MS)
+            scheduleHideTopBar()
         }
     }
 
@@ -757,7 +762,7 @@ class MainActivity : AppCompatActivity() {
             }.start()
         menuScrim.animate().alpha(0f).setDuration(180).start()
         if (settings.topBarAutoHide) {
-            handler.postDelayed(hideTopBarRunnable, TOP_BAR_AUTO_HIDE_MS)
+            scheduleHideTopBar()
         }
     }
 
