@@ -103,7 +103,7 @@ class MainActivity : AppCompatActivity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private val longBackRunnable = Runnable { showExitDialog() }
-    private val hideTopBarRunnable = Runnable {
+    private val hideTopBarRunnable: Runnable = Runnable {
         // FIX(search bug 1): never auto-hide while the address bar is being
         // edited or the keyboard is open — retry later instead.
         if (addressBar.hasFocus() || isImeVisible() || menuOpen || settings.topBarAutoHide.not()) {
@@ -883,20 +883,15 @@ class MainActivity : AppCompatActivity() {
         if (engineView.parent !== browserContainer) {
             (engineView.parent as? ViewGroup)?.removeView(engineView)
             // Keep the new-tab page above the engine view.
+            val params = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
             val newIndex = browserContainer.indexOfChild(newTabPage)
             if (newIndex >= 0) {
-                browserContainer.addView(
-                    engineView,
-                    newIndex,
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                )
+                browserContainer.addView(engineView, newIndex, params)
             } else {
-                browserContainer.addView(
-                    engineView,
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                )
+                browserContainer.addView(engineView, params)
             }
             registerForContextMenu(engineView)
             tab.engine.setAdBlockEnabled(settings.adBlockEnabled)

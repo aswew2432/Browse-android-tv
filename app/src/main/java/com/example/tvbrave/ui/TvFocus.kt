@@ -34,10 +34,11 @@ object TvFocus {
                 v.elevation = elevation
                 if (v is MaterialCardView) {
                     v.strokeWidth = if (hasFocus) dp(v, 3f).toInt() else dp(v, 1f).toInt()
-                    v.strokeColor = ContextCompat.getColorStateList(
+                    val strokeColor = ContextCompat.getColorStateList(
                         v.context,
                         if (hasFocus) R.color.brave_orange else R.color.surface_highlight
-                    )
+                    ) ?: android.content.res.ColorStateList.valueOf(FOCUS_COLOR)
+                    v.setStrokeColor(strokeColor)
                 }
                 v.background = v.background?.mutate()
             }

@@ -89,10 +89,11 @@ class SettingsActivity : AppCompatActivity() {
             if (item is MaterialCardView) {
                 item.strokeWidth =
                     if (id == categoryId) TvFocus.dp(item, 3f).toInt() else TvFocus.dp(item, 1f).toInt()
-                item.strokeColor = androidx.core.content.ContextCompat.getColorStateList(
+                val strokeColor = androidx.core.content.ContextCompat.getColorStateList(
                     this,
                     if (id == categoryId) R.color.brave_orange else R.color.surface_highlight
-                )
+                ) ?: android.content.res.ColorStateList.valueOf(TvFocus.FOCUS_COLOR)
+                item.setStrokeColor(strokeColor)
             }
         }
         contentContainer.removeAllViews()
