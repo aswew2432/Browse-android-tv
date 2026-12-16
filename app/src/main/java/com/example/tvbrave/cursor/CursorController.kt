@@ -6,13 +6,12 @@ import android.os.SystemClock
 import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewConfiguration
 import android.view.ViewGroup
 
 /**
  * Bridges D-pad input to the [CursorView]: movement with hold-to-accelerate,
  * edge scrolling, synthetic click dispatch to whatever is under the cursor,
- * and auto-hide after inactivity.
+ * click ripples, and auto-hide after inactivity.
  */
 class CursorController(
     private val root: ViewGroup,
@@ -103,7 +102,7 @@ class CursorController(
         bumpActivity()
     }
 
-    /** CENTER / ENTER pressed: start click (dispatch ACTION_DOWN under cursor). */
+    /** CENTER pressed: start click (dispatch ACTION_DOWN under cursor). */
     fun onCenterDown() {
         bumpActivity()
         clickDownTime = SystemClock.uptimeMillis()
@@ -111,12 +110,13 @@ class CursorController(
         dispatchTouch(MotionEvent.ACTION_DOWN)
     }
 
-    /** CENTER / ENTER released: finish the click. Long holds become long-clicks. */
+    /** CENTER released: finish the click with a ripple. */
     fun onCenterUp() {
         bumpActivity()
         if (!clickPending) return
         clickPending = false
         dispatchTouch(MotionEvent.ACTION_UP)
+        cursorView.clickRipple()
     }
 
     /** Any input makes the cursor visible again. */
