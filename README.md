@@ -157,7 +157,7 @@ Protect `main` under **Settings → Branches → Branch protection rules**:
 adb connect <tv-ip>:5555       # accept the debugging prompt on the TV
 adb devices                    # must list the TV
 adb install TVBrave-1.0.0.apk  # release APK from the GitHub Releases page
-adb shell am start -n com.example.tvbrave/.MainActivity   # optional: launch
+adb shell am start -n com.example.tvbrave/.ui.MainActivity   # optional: launch
 ```
 
 If the TV refuses the connection, toggle *Network debugging* off/on and
