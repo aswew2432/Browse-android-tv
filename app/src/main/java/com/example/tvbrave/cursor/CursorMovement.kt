@@ -84,7 +84,7 @@ object CursorMovement {
             y = height
         }
 
-        return Result(x, y, speed / speedScale.coerceIn(0.1f, 4f), 0f, scrollDelta)
+        return Result(x, y, speed / speedScale.coerceIn(0.1f, 4f), 0, scrollDelta)
     }
 
     /** Clamps a raw position (e.g. from a real mouse) into the viewport. */

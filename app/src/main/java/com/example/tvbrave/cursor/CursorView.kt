@@ -92,6 +92,6 @@ class CursorView @JvmOverloads constructor(
 
     companion object {
         const val DEFAULT_SIZE_DP = 36f
-        const val DEFAULT_COLOR = Color.rgb(59, 130, 246) // TVBrave blue
+        val DEFAULT_COLOR: Int = Color.rgb(59, 130, 246) // TVBrave blue
     }
 }

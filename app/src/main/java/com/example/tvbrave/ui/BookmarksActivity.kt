@@ -42,7 +42,7 @@ class BookmarksActivity : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         val adapter = UrlEntryAdapter(
-            onDelete = { entry -> viewModel.delete(entry) },
+            onDelete = { entry -> viewModel.deleteById(entry.id) },
             onClick = { entry -> openAndFinish(entry.url) }
         )
         recycler.adapter = adapter
@@ -80,6 +80,13 @@ class BookmarksViewModel(application: android.app.Application) : AndroidViewMode
 
     fun delete(bookmark: Bookmark) {
         viewModelScope.launch { repository.delete(bookmark) }
+    }
+
+    fun deleteById(id: Long) {
+        viewModelScope.launch {
+            val bookmark = entries.value.firstOrNull { it.id == id } ?: return@launch
+            repository.delete(bookmark)
+        }
     }
 
     fun clear() {

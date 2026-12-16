@@ -42,7 +42,7 @@ class HistoryActivity : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         val adapter = UrlEntryAdapter(
-            onDelete = { entry -> viewModel.delete(entry) },
+            onDelete = { entry -> viewModel.deleteById(entry.id) },
             onClick = { entry -> openAndFinish(entry.url) }
         )
         recycler.adapter = adapter
@@ -80,6 +80,13 @@ class HistoryViewModel(application: android.app.Application) : AndroidViewModel(
 
     fun delete(entry: HistoryEntry) {
         viewModelScope.launch { repository.delete(entry) }
+    }
+
+    fun deleteById(id: Long) {
+        viewModelScope.launch {
+            val entry = entries.value.firstOrNull { it.id == id } ?: return@launch
+            repository.delete(entry)
+        }
     }
 
     fun clear() {

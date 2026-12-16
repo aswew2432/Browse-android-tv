@@ -227,12 +227,6 @@ class WebViewEngine(
             }
         }
 
-        override fun onReceivedTitle(view: WebView?, title: String?) {
-            if (!title.isNullOrEmpty()) {
-                mainHandler.post { listener.onTitleChanged(title) }
-            }
-        }
-
         override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
             mainHandler.post { listener.onUrlChanged(url ?: "") }
         }
