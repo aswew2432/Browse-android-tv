@@ -9,5 +9,7 @@
     <color name="surface_highlight">#334155</color>
     <color name="text_primary">#F8FAFC</color>
     <color name="text_secondary">#94A3B8</color>
+    <color name="focus_ring">#3B82F6</color>
+    <color name="top_bar_bg">#E60B1220</color>
     <color name="scrim">#B3000000</color>
 </resources>
