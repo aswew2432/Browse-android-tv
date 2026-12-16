@@ -20,10 +20,11 @@ android {
     signingConfigs {
         create("release") {
             // The keystore is decoded by CI from GitHub Secrets and is never committed.
-            // KEYSTORE_FILE points at the decoded file; without it we fall back to debug
-            // signing so local release builds still work.
+            // KEYSTORE_FILE points at the decoded file; without it (blank or missing)
+            // we fall back to debug signing so release builds always work.
+            // Note: Gradle's file("") resolves to the project dir, so require isFile.
             val keystorePath = System.getenv("KEYSTORE_FILE")
-            if (keystorePath != null && file(keystorePath).exists()) {
+            if (!keystorePath.isNullOrBlank() && file(keystorePath).isFile) {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv("KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("KEY_ALIAS")
