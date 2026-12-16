@@ -59,6 +59,25 @@ jobs:
                       print('::error title=test::%s.%s: %s' % (case.get('classname'), case.get('name'), msg))
           PY
           fi
+          for LINT_XML in app/build/reports/lint-results-debug.xml app/build/reports/lint-results*.xml; do
+            if [ -f "$LINT_XML" ]; then
+              python3 - "$LINT_XML" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          root = ET.parse(sys.argv[1]).getroot()
+          for issue in root.iter('issue'):
+              sev = (issue.get('severity') or '').lower()
+              if sev not in ('error', 'fatal'):
+                  continue
+              loc = issue.find('location')
+              where = ''
+              if loc is not None:
+                  where = ' (%s:%s)' % (loc.get('file', ''), loc.get('line', ''))
+              msg = (issue.get('message') or '').replace('\n', ' ')[:300]
+              print('::error title=lint::%s: %s%s' % (issue.get('id'), msg, where))
+          PY
+            fi
+          done
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
