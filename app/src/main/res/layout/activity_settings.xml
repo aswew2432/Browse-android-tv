@@ -1,343 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fillViewport="true">
+    android:orientation="horizontal">
 
+    <!-- Left sidebar -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:id="@+id/settings_sidebar"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="16dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:text="@string/settings_title"
             android:textColor="@color/text_primary"
-            android:textSize="32sp"
+            android:textSize="30sp"
             android:textStyle="bold" />
 
-        <!-- Search engine -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cat_general"
+            style="@style/SidebarCard">
 
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_search_engine" />
+            <LinearLayout style="@style/SidebarRow">
 
-            <Button
-                android:id="@+id/btn_search_engine_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
+                <ImageView
+                    style="@style/SidebarIcon"
+                    android:src="@drawable/ic_tune" />
 
-            <TextView
-                android:id="@+id/value_search_engine"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
+                <TextView
+                    style="@style/SidebarLabel"
+                    android:text="@string/cat_general" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <Button
-                android:id="@+id/btn_search_engine_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cat_cursor"
+            style="@style/SidebarCard">
 
-        <!-- User agent -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
+            <LinearLayout style="@style/SidebarRow">
 
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_user_agent" />
+                <ImageView
+                    style="@style/SidebarIcon"
+                    android:src="@drawable/ic_cursor" />
 
-            <Button
-                android:id="@+id/btn_ua_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
+                <TextView
+                    style="@style/SidebarLabel"
+                    android:text="@string/cat_cursor" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:id="@+id/value_ua"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cat_privacy"
+            style="@style/SidebarCard">
 
-            <Button
-                android:id="@+id/btn_ua_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
+            <LinearLayout style="@style/SidebarRow">
 
-        <!-- Ad blocker -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
+                <ImageView
+                    style="@style/SidebarIcon"
+                    android:src="@drawable/ic_lock" />
 
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_adblock" />
+                <TextView
+                    style="@style/SidebarLabel"
+                    android:text="@string/cat_privacy" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <Button
-                android:id="@+id/btn_adblock_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cat_search"
+            style="@style/SidebarCard">
 
-            <TextView
-                android:id="@+id/value_adblock"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
+            <LinearLayout style="@style/SidebarRow">
 
-            <Button
-                android:id="@+id/btn_adblock_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
+                <ImageView
+                    style="@style/SidebarIcon"
+                    android:src="@drawable/ic_globe" />
 
-        <!-- Third-party cookies -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
+                <TextView
+                    style="@style/SidebarLabel"
+                    android:text="@string/cat_search" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_cookies" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cat_appearance"
+            style="@style/SidebarCard">
 
-            <Button
-                android:id="@+id/btn_cookies_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
+            <LinearLayout style="@style/SidebarRow">
 
-            <TextView
-                android:id="@+id/value_cookies"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
+                <ImageView
+                    style="@style/SidebarIcon"
+                    android:src="@drawable/ic_palette" />
 
-            <Button
-                android:id="@+id/btn_cookies_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
+                <TextView
+                    style="@style/SidebarLabel"
+                    android:text="@string/cat_appearance" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <!-- Clear data on exit -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cat_about"
+            style="@style/SidebarCard">
 
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_clear_on_exit" />
+            <LinearLayout style="@style/SidebarRow">
 
-            <Button
-                android:id="@+id/btn_clear_on_exit_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
+                <ImageView
+                    style="@style/SidebarIcon"
+                    android:src="@drawable/ic_info" />
 
-            <TextView
-                android:id="@+id/value_clear_on_exit"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
-
-            <Button
-                android:id="@+id/btn_clear_on_exit_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
-
-        <!-- Cursor size -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
-
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_cursor_size" />
-
-            <Button
-                android:id="@+id/btn_cursor_size_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
-
-            <TextView
-                android:id="@+id/value_cursor_size"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
-
-            <Button
-                android:id="@+id/btn_cursor_size_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
-
-        <!-- Cursor speed -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
-
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_cursor_speed" />
-
-            <Button
-                android:id="@+id/btn_cursor_speed_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
-
-            <TextView
-                android:id="@+id/value_cursor_speed"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
-
-            <Button
-                android:id="@+id/btn_cursor_speed_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
-
-        <!-- Cursor color -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
-
-            <TextView
-                style="@style/SettingLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_cursor_color" />
-
-            <Button
-                android:id="@+id/btn_cursor_color_minus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/minus" />
-
-            <TextView
-                android:id="@+id/value_cursor_color"
-                style="@style/SettingValue"
-                android:layout_width="160dp"
-                android:layout_height="wrap_content" />
-
-            <View
-                android:id="@+id/preview_cursor_color"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_color_preview" />
-
-            <Button
-                android:id="@+id/btn_cursor_color_plus"
-                style="@style/StepperButton"
-                android:layout_width="56dp"
-                android:layout_height="48dp"
-                android:layout_margin="4dp"
-                android:text="@string/plus" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btn_settings_back"
-            style="@style/BigButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="@string/back_to_browsing" />
-
+                <TextView
+                    style="@style/SidebarLabel"
+                    android:text="@string/cat_about" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-</ScrollView>
+
+    <!-- Right content pane -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <FrameLayout
+                android:id="@+id/settings_category_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="24dp" />
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>

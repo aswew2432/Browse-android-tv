@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_search_engine"
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_search" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_search_engine" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_search_engine" />
+
+                <TextView
+                    android:id="@+id/value_search_engine"
+                    style="@style/SettingCardValue" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center_vertical"
+                android:contentDescription="@string/title_search_engine"
+                android:src="@drawable/ic_chevron_right"
+                android:tint="@color/text_secondary" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

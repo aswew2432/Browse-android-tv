@@ -33,6 +33,18 @@ class SettingsRepository(context: Context) {
         get() = prefs.getBoolean(KEY_CLEAR_ON_EXIT, false)
         set(value) = prefs.edit { putBoolean(KEY_CLEAR_ON_EXIT, value) }
 
+    var restoreTabsOnLaunch: Boolean
+        get() = prefs.getBoolean(KEY_RESTORE_TABS, true)
+        set(value) = prefs.edit { putBoolean(KEY_RESTORE_TABS, value) }
+
+    var topBarAutoHide: Boolean
+        get() = prefs.getBoolean(KEY_TOPBAR_AUTO_HIDE, true)
+        set(value) = prefs.edit { putBoolean(KEY_TOPBAR_AUTO_HIDE, value) }
+
+    var showBlockedBadge: Boolean
+        get() = prefs.getBoolean(KEY_BLOCKED_BADGE, true)
+        set(value) = prefs.edit { putBoolean(KEY_BLOCKED_BADGE, value) }
+
     /** Cursor pointer size in dp (20..64). */
     var cursorSizeDp: Float
         get() = prefs.getFloat(KEY_CURSOR_SIZE, 36f)
@@ -58,6 +70,9 @@ class SettingsRepository(context: Context) {
         const val KEY_ADBLOCK = "adblock_enabled"
         const val KEY_BLOCK_THIRD_PARTY_COOKIES = "block_third_party_cookies"
         const val KEY_CLEAR_ON_EXIT = "clear_data_on_exit"
+        const val KEY_RESTORE_TABS = "restore_tabs_on_launch"
+        const val KEY_TOPBAR_AUTO_HIDE = "topbar_auto_hide"
+        const val KEY_BLOCKED_BADGE = "show_blocked_badge"
         const val KEY_CURSOR_SIZE = "cursor_size_dp"
         const val KEY_CURSOR_SPEED = "cursor_speed"
         const val KEY_CURSOR_COLOR = "cursor_color"

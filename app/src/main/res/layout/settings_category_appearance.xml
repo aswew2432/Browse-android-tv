@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_topbar_autohide"
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_tune" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_topbar_autohide" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_topbar_autohide" />
+
+                <TextView
+                    android:id="@+id/value_topbar_autohide"
+                    style="@style/SettingCardValue"
+                    android:text="@string/on" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_topbar_autohide"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_blocked_badge"
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_shield" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_blocked_badge" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_blocked_badge" />
+
+                <TextView
+                    android:id="@+id/value_blocked_badge"
+                    style="@style/SettingCardValue"
+                    android:text="@string/on" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_blocked_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>
