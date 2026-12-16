@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_info" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_version" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_version" />
+
+                <TextView
+                    android:id="@+id/value_version"
+                    style="@style/SettingCardValue" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_check_update"
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_reload" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_check_update" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_check_update" />
+
+                <TextView
+                    android:id="@+id/value_update_status"
+                    style="@style/SettingCardValue" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_license"
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_bookmark" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_license" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_license" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

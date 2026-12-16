@@ -1,142 +1,365 @@
 package com.example.tvbrave.settings
 
-import android.annotation.SuppressLint
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.View
-import android.widget.Button
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.tvbrave.R
-import java.util.Locale
+import com.example.tvbrave.browser.SearchEngine
+import com.example.tvbrave.cursor.CursorView
+import com.example.tvbrave.data.UpdateChecker
+import com.example.tvbrave.ui.TvFocus
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.slider.Slider
+import com.google.android.material.materialswitch.MaterialSwitch
+import kotlinx.coroutines.launch
 
 /**
- * 10-foot settings screen: large rows, each row steppable with D-pad
- * left/right or +/- buttons under the remote cursor.
+ * Two-pane TV settings: category sidebar on the left, rounded setting cards
+ * on the right. Strong D-pad focus (scale 1.05 + glowing orange border).
+ * BACK returns focus to the sidebar first, then exits.
  */
 class SettingsActivity : AppCompatActivity() {
 
     private val viewModel: SettingsViewModel by viewModels()
 
-    private lateinit var searchEngineValue: TextView
-    private lateinit var uaValue: TextView
-    private lateinit var adBlockValue: TextView
-    private lateinit var cookiesValue: TextView
-    private lateinit var clearOnExitValue: TextView
-    private lateinit var cursorSizeValue: TextView
-    private lateinit var cursorSpeedValue: TextView
-    private lateinit var cursorColorValue: TextView
-    private lateinit var cursorColorPreview: View
+    private lateinit var contentContainer: FrameLayout
+    private lateinit var sidebarItems: Map<Int, View>
+
+    private var selectedCategory = R.id.cat_general
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
 
-        searchEngineValue = findViewById(R.id.value_search_engine)
-        uaValue = findViewById(R.id.value_ua)
-        adBlockValue = findViewById(R.id.value_adblock)
-        cookiesValue = findViewById(R.id.value_cookies)
-        clearOnExitValue = findViewById(R.id.value_clear_on_exit)
-        cursorSizeValue = findViewById(R.id.value_cursor_size)
-        cursorSpeedValue = findViewById(R.id.value_cursor_speed)
-        cursorColorValue = findViewById(R.id.value_cursor_color)
-        cursorColorPreview = findViewById(R.id.preview_cursor_color)
+        contentContainer = findViewById(R.id.settings_category_container)
 
-        bindStepper(R.id.btn_search_engine_minus) { stepSearchEngine(-1) }
-        bindStepper(R.id.btn_search_engine_plus) { stepSearchEngine(1) }
-        bindStepper(R.id.btn_ua_minus) { stepUa(-1) }
-        bindStepper(R.id.btn_ua_plus) { stepUa(1) }
-        bindStepper(R.id.btn_adblock_minus) { stepAdBlock(-1) }
-        bindStepper(R.id.btn_adblock_plus) { stepAdBlock(1) }
-        bindStepper(R.id.btn_cookies_minus) { stepCookies(-1) }
-        bindStepper(R.id.btn_cookies_plus) { stepCookies(1) }
-        bindStepper(R.id.btn_clear_on_exit_minus) { stepClearOnExit(-1) }
-        bindStepper(R.id.btn_clear_on_exit_plus) { stepClearOnExit(1) }
-        bindStepper(R.id.btn_cursor_size_minus) { stepCursorSize(-1) }
-        bindStepper(R.id.btn_cursor_size_plus) { stepCursorSize(1) }
-        bindStepper(R.id.btn_cursor_speed_minus) { stepCursorSpeed(-1) }
-        bindStepper(R.id.btn_cursor_speed_plus) { stepCursorSpeed(1) }
-        bindStepper(R.id.btn_cursor_color_minus) { stepCursorColor(-1) }
-        bindStepper(R.id.btn_cursor_color_plus) { stepCursorColor(1) }
+        sidebarItems = mapOf(
+            R.id.cat_general to findViewById(R.id.cat_general),
+            R.id.cat_cursor to findViewById(R.id.cat_cursor),
+            R.id.cat_privacy to findViewById(R.id.cat_privacy),
+            R.id.cat_search to findViewById(R.id.cat_search),
+            R.id.cat_appearance to findViewById(R.id.cat_appearance),
+            R.id.cat_about to findViewById(R.id.cat_about)
+        )
 
-        findViewById<Button>(R.id.btn_settings_back).setOnClickListener { finish() }
+        sidebarItems.forEach { (id, item) ->
+            TvFocus.apply(item)
+            item.setOnClickListener { selectCategory(id) }
+        }
 
-        refresh()
+        selectCategory(R.id.cat_general)
+        findViewById<View>(R.id.cat_general).requestFocus()
     }
 
-    private fun bindStepper(id: Int, action: () -> Unit) {
-        findViewById<Button>(id).setOnClickListener {
-            action()
-            refresh()
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_BACK) {
+            // BACK returns to the sidebar first, then exits.
+            val focus = currentFocus
+            if (focus != null && isInside(focus, contentContainer)) {
+                sidebarItems[selectedCategory]?.requestFocus()
+                return true
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    private fun isInside(view: View, ancestor: ViewGroup): Boolean {
+        var parent: ViewGroup? = view.parent as? ViewGroup
+        while (parent != null) {
+            if (parent === ancestor) return true
+            parent = parent.parent as? ViewGroup
+        }
+        return false
+    }
+
+    private fun selectCategory(categoryId: Int) {
+        selectedCategory = categoryId
+        sidebarItems.forEach { (id, item) ->
+            item.isSelected = id == categoryId
+            if (item is MaterialCardView) {
+                item.strokeWidth =
+                    if (id == categoryId) TvFocus.dp(item, 3f).toInt() else TvFocus.dp(item, 1f).toInt()
+                val strokeColor = androidx.core.content.ContextCompat.getColorStateList(
+                    this,
+                    if (id == categoryId) R.color.brave_orange else R.color.surface_highlight
+                ) ?: android.content.res.ColorStateList.valueOf(TvFocus.FOCUS_COLOR)
+                item.setStrokeColor(strokeColor)
+            }
+        }
+        contentContainer.removeAllViews()
+        val layout = when (categoryId) {
+            R.id.cat_general -> R.layout.settings_category_general
+            R.id.cat_cursor -> R.layout.settings_category_cursor
+            R.id.cat_privacy -> R.layout.settings_category_privacy
+            R.id.cat_search -> R.layout.settings_category_search
+            R.id.cat_appearance -> R.layout.settings_category_appearance
+            else -> R.layout.settings_category_about
+        }
+        layoutInflater.inflate(layout, contentContainer, true)
+        bindControls(categoryId)
+    }
+
+    private fun bindControls(categoryId: Int) {
+        when (categoryId) {
+            R.id.cat_general -> bindGeneral()
+            R.id.cat_cursor -> bindCursor()
+            R.id.cat_privacy -> bindPrivacy()
+            R.id.cat_search -> bindSearch()
+            R.id.cat_appearance -> bindAppearance()
+            R.id.cat_about -> bindAbout()
         }
     }
 
-    private fun stepSearchEngine(direction: Int) {
-        if (direction > 0) {
-            viewModel.nextSearchEngine()
-        } else {
-            val all = com.example.tvbrave.browser.SearchEngine.values()
-            val idx = all.indexOf(viewModel.searchEngine)
-            viewModel.searchEngine = all[(idx + all.size - 1) % all.size]
+    // ---- General ----
+
+    private fun bindGeneral() {
+        bindSwitch(
+            R.id.sw_desktop_ua,
+            R.id.card_desktop_ua,
+            valueId = R.id.value_desktop_ua,
+            get = { viewModel.desktopUserAgent },
+            set = { viewModel.desktopUserAgent = it }
+        )
+        bindSwitch(
+            R.id.sw_restore_tabs,
+            R.id.card_restore_tabs,
+            valueId = R.id.value_restore_tabs,
+            get = { viewModel.restoreTabsOnLaunch },
+            set = { viewModel.restoreTabsOnLaunch = it }
+        )
+    }
+
+    // ---- Cursor ----
+
+    private fun bindCursor() {
+        val preview = findViewById<CursorView>(R.id.cursor_preview)
+        preview.setPointerColor(viewModel.cursorColor)
+        preview.setPointerSize(viewModel.cursorSizeDp)
+        preview.setPosition(TvFocus.dp(preview, 30f), TvFocus.dp(preview, 18f))
+
+        val sizeSlider = findViewById<Slider>(R.id.sl_cursor_size)
+        val speedSlider = findViewById<Slider>(R.id.sl_cursor_speed)
+        val sizeValue = findViewById<TextView>(R.id.value_cursor_size)
+        val speedValue = findViewById<TextView>(R.id.value_cursor_speed)
+
+        sizeSlider.value = viewModel.cursorSizeDp
+        sizeValue.text = getString(R.string.cursor_size_value, viewModel.cursorSizeDp)
+        sizeSlider.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                viewModel.cursorSizeDp = value
+                preview.setPointerSize(value)
+                sizeValue.text = getString(R.string.cursor_size_value, value)
+            }
+        }
+
+        speedSlider.value = viewModel.cursorSpeed
+        speedValue.text = getString(R.string.cursor_speed_value, viewModel.cursorSpeed)
+        speedSlider.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                viewModel.cursorSpeed = value
+                speedValue.text = getString(R.string.cursor_speed_value, value)
+            }
+        }
+
+        val swatchIds = listOf(
+            R.id.swatch_0, R.id.swatch_1, R.id.swatch_2,
+            R.id.swatch_3, R.id.swatch_4, R.id.swatch_5
+        )
+        swatchIds.forEachIndexed { index, id ->
+            val swatch = findViewById<View>(id)
+            val color = SettingsRepository.CURSOR_COLORS[index]
+            swatch.background.setTint(color)
+            TvFocus.applySwatch(swatch)
+            swatch.setOnClickListener {
+                viewModel.cursorColor = color
+                preview.setPointerColor(color)
+                markSelectedSwatch(swatchIds, index)
+            }
+        }
+        val selected = SettingsRepository.CURSOR_COLORS.indexOfFirst { it == viewModel.cursorColor }
+        markSelectedSwatch(swatchIds, selected.coerceAtLeast(0))
+    }
+
+    private fun markSelectedSwatch(ids: List<Int>, selectedIndex: Int) {
+        ids.forEachIndexed { index, id ->
+            val swatch = findViewById<View>(id)
+            swatch.alpha = if (index == selectedIndex) 1f else 0.55f
+            (swatch.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
+                it.setMargins(
+                    if (index == selectedIndex) 6 else 2,
+                    if (index == selectedIndex) 6 else 2,
+                    if (index == selectedIndex) 6 else 2,
+                    if (index == selectedIndex) 6 else 2
+                )
+                swatch.layoutParams = it
+            }
         }
     }
 
-    private fun stepUa(direction: Int) {
-        viewModel.desktopUserAgent = direction > 0
-    }
+    // ---- Privacy & Shields ----
 
-    private fun stepAdBlock(direction: Int) {
-        viewModel.adBlockEnabled = direction > 0
-    }
-
-    private fun stepCookies(direction: Int) {
-        viewModel.blockThirdPartyCookies = direction > 0
-    }
-
-    private fun stepClearOnExit(direction: Int) {
-        viewModel.clearDataOnExit = direction > 0
-    }
-
-    private fun stepCursorSize(direction: Int) {
-        viewModel.cursorSizeDp = viewModel.cursorSizeDp + direction * 4f
-    }
-
-    private fun stepCursorSpeed(direction: Int) {
-        viewModel.cursorSpeed = (viewModel.cursorSpeed + direction * 0.25f)
-    }
-
-    private fun stepCursorColor(direction: Int) {
-        if (direction > 0) {
-            viewModel.nextCursorColor()
-        } else {
-            val colors = SettingsRepository.CURSOR_COLORS
-            val idx = colors.indexOfFirst { it == viewModel.cursorColor }
-            viewModel.cursorColor = colors[(idx + colors.size - 1) % colors.size]
+    private fun bindPrivacy() {
+        bindSwitch(
+            R.id.sw_adblock,
+            R.id.card_adblock,
+            valueId = R.id.value_adblock,
+            get = { viewModel.adBlockEnabled },
+            set = { viewModel.adBlockEnabled = it }
+        )
+        bindSwitch(
+            R.id.sw_cookies,
+            R.id.card_cookies,
+            valueId = R.id.value_cookies,
+            get = { viewModel.blockThirdPartyCookies },
+            set = { viewModel.blockThirdPartyCookies = it }
+        )
+        bindSwitch(
+            R.id.sw_clear_on_exit,
+            R.id.card_clear_on_exit,
+            valueId = R.id.value_clear_on_exit,
+            get = { viewModel.clearDataOnExit },
+            set = { viewModel.clearDataOnExit = it }
+        )
+        val clearNow = findViewById<View>(R.id.card_clear_now)
+        TvFocus.apply(clearNow)
+        clearNow.setOnClickListener {
+            com.example.tvbrave.browser.TabManager.currentTab()?.engine?.clearData(
+                clearCookies = true
+            )
+            Toast.makeText(this, R.string.data_cleared, Toast.LENGTH_SHORT).show()
         }
     }
 
-    @SuppressLint("SetTextI18n")
-    private fun refresh() {
-        searchEngineValue.text = viewModel.searchEngine.displayName
-        uaValue.text = onOff(viewModel.desktopUserAgent)
-        adBlockValue.text = onOff(viewModel.adBlockEnabled)
-        cookiesValue.text = onOff(viewModel.blockThirdPartyCookies)
-        clearOnExitValue.text = onOff(viewModel.clearDataOnExit)
-        cursorSizeValue.text = String.format(Locale.US, "%.0f dp", viewModel.cursorSizeDp)
-        cursorSpeedValue.text = String.format(Locale.US, "%.2fx", viewModel.cursorSpeed)
-        cursorColorValue.text = colorName(viewModel.cursorColor)
-        cursorColorPreview.setBackgroundColor(viewModel.cursorColor)
+    // ---- Search ----
+
+    private fun bindSearch() {
+        val card = findViewById<View>(R.id.card_search_engine)
+        val value = findViewById<TextView>(R.id.value_search_engine)
+        value.text = viewModel.searchEngine.displayName
+        TvFocus.apply(card)
+        card.setOnClickListener {
+            val engines = SearchEngine.values()
+            val names = engines.map { it.displayName }.toTypedArray()
+            val checked = engines.indexOf(viewModel.searchEngine)
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.setting_search_engine)
+                .setSingleChoiceItems(names, checked) { dialog, which ->
+                    viewModel.selectSearchEngine(engines[which])
+                    value.text = engines[which].displayName
+                    dialog.dismiss()
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
     }
 
-    private fun onOff(enabled: Boolean): String =
-        getString(if (enabled) R.string.on else R.string.off)
+    // ---- Appearance ----
 
-    private fun colorName(color: Int): String = when (color) {
-        0xFF3B82F6.toInt() -> getString(R.string.color_blue)
-        0xFFEF4444.toInt() -> getString(R.string.color_red)
-        0xFF22C55E.toInt() -> getString(R.string.color_green)
-        0xFFF59E0B.toInt() -> getString(R.string.color_amber)
-        0xFFF472B6.toInt() -> getString(R.string.color_pink)
-        else -> getString(R.string.color_white)
+    private fun bindAppearance() {
+        bindSwitch(
+            R.id.sw_topbar_autohide,
+            R.id.card_topbar_autohide,
+            valueId = R.id.value_topbar_autohide,
+            get = { viewModel.topBarAutoHide },
+            set = { viewModel.topBarAutoHide = it }
+        )
+        bindSwitch(
+            R.id.sw_blocked_badge,
+            R.id.card_blocked_badge,
+            valueId = R.id.value_blocked_badge,
+            get = { viewModel.showBlockedBadge },
+            set = { viewModel.showBlockedBadge = it }
+        )
+    }
+
+    // ---- About ----
+
+    private fun bindAbout() {
+        val versionView = findViewById<TextView>(R.id.value_version)
+        versionView.text = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.4"
+        } catch (e: Exception) {
+            "1.0.4"
+        }
+
+        val updateCard = findViewById<View>(R.id.card_check_update)
+        val updateStatus = findViewById<TextView>(R.id.value_update_status)
+        updateStatus.setText(R.string.update_not_checked)
+        TvFocus.apply(updateCard)
+        updateCard.setOnClickListener {
+            updateStatus.setText(R.string.update_checking)
+            lifecycleScope.launch {
+                val tag = UpdateChecker.fetchLatestTag()
+                when {
+                    tag == null -> updateStatus.setText(R.string.update_failed)
+                    UpdateChecker.isNewer(tag, versionView.text.toString()) -> {
+                        updateStatus.text = getString(R.string.update_available, tag)
+                        updateCard.setOnClickListener {
+                            startActivity(
+                                android.content.Intent(
+                                    android.content.Intent.ACTION_VIEW,
+                                    android.net.Uri.parse(UpdateChecker.RELEASES_PAGE)
+                                )
+                            )
+                        }
+                    }
+
+                    else -> updateStatus.setText(R.string.update_up_to_date)
+                }
+            }
+        }
+
+        val licenseCard = findViewById<View>(R.id.card_license)
+        TvFocus.apply(licenseCard)
+        licenseCard.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.license)
+                .setMessage(R.string.license_text)
+                .setPositiveButton(R.string.ok, null)
+                .show()
+        }
+    }
+
+    // ---- Shared binding helpers ----
+
+    private fun bindSwitch(
+        switchId: Int,
+        cardId: Int,
+        valueId: Int,
+        get: () -> Boolean,
+        set: (Boolean) -> Unit
+    ) {
+        val toggle = findViewById<MaterialSwitch>(switchId)
+        val card = findViewById<View>(cardId)
+        val value = findViewById<TextView>(valueId)
+
+        fun render(on: Boolean) {
+            toggle.isChecked = on
+            value.setText(if (on) R.string.on else R.string.off)
+        }
+        render(get())
+
+        toggle.setOnCheckedChangeListener { _, isChecked ->
+            set(isChecked)
+            render(isChecked)
+        }
+        // The whole card toggles too — easy to hit with the cursor.
+        TvFocus.apply(card)
+        card.setOnClickListener {
+            val next = !toggle.isChecked
+            toggle.isChecked = next
+            set(next)
+            render(next)
+        }
     }
 }

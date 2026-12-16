@@ -23,6 +23,8 @@
         <Button
             android:id="@+id/btn_list_back"
             style="@style/BigButton"
+            android:drawableStart="@drawable/ic_back"
+            android:drawablePadding="10dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/back_to_browsing" />
@@ -30,6 +32,8 @@
         <Button
             android:id="@+id/btn_list_clear"
             style="@style/BigButton"
+            android:drawableStart="@drawable/ic_delete"
+            android:drawablePadding="10dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"

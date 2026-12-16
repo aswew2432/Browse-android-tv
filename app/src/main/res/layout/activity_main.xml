@@ -8,13 +8,28 @@
     <FrameLayout
         android:id="@+id/browser_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/new_tab_page"
+            layout="@layout/view_new_tab"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/fullscreen_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@android:color/black"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/menu_sheet"
+        layout="@layout/view_menu_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:visibility="gone" />
 
     <include
@@ -28,7 +43,7 @@
         android:id="@+id/page_progress"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="6dp"
+        android:layout_height="3dp"
         android:layout_gravity="top"
         android:layout_marginTop="64dp"
         android:max="100"

@@ -40,12 +40,13 @@ jobs:
         if: failure()
         run: |
           if [ -f /tmp/build.log ]; then
-            grep -E "^(e: |error: |FAILURE: |> .*FAILED|What went wrong:)" /tmp/build.log \
-              | head -40 \
-              | sed 's/%/%25/g' \
-              | while IFS= read -r line; do
-                  echo "::error title=build-log::$line"
-                done
+            {
+              grep -inE "^e: |\berror\b|what went wrong|task .* failed|FAILURE" /tmp/build.log | head -40 || true
+              echo "---- log tail ----"
+              tail -30 /tmp/build.log
+            } | sed 's/%/%25/g' | while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error title=build-log::$line"
+            done
           fi
           if ls app/build/test-results/testDebugUnitTest/*.xml >/dev/null 2>&1; then
             python3 - <<'PY'

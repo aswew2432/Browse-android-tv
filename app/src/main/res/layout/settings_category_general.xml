@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_desktop_ua"
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_globe" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_desktop_ua" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_desktop_ua" />
+
+                <TextView
+                    android:id="@+id/value_desktop_ua"
+                    style="@style/SettingCardValue"
+                    android:text="@string/on" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_desktop_ua"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_restore_tabs"
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <ImageView
+                style="@style/SettingCardIcon"
+                android:src="@drawable/ic_tabs" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_restore_tabs" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_restore_tabs" />
+
+                <TextView
+                    android:id="@+id/value_restore_tabs"
+                    style="@style/SettingCardValue"
+                    android:text="@string/on" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_restore_tabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

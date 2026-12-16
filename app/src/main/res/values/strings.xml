@@ -2,84 +2,136 @@
 <resources>
     <string name="app_name">TVBrave</string>
 
-    <!-- Navigation -->
+    <!-- Top bar -->
     <string name="back">Back</string>
-    <string name="forward">Fwd</string>
+    <string name="forward">Forward</string>
     <string name="reload">Reload</string>
     <string name="home">Home</string>
     <string name="menu">Menu</string>
     <string name="tabs">Tabs</string>
     <string name="tabs_count">Tabs (%1$d)</string>
-    <string name="tabs_count_placeholder">Tabs</string>
-    <string name="tabs_title">Open tabs</string>
-    <string name="close_tab">Close</string>
+    <string name="tabs_title">Tabs</string>
+    <string name="tabs_count_placeholder">0</string>
+    <string name="close_tab">Close tab</string>
     <string name="new_tab">New tab</string>
     <string name="back_to_browsing">Back to browsing</string>
-    <string name="address_hint">Search or enter address</string>
-    <string name="no_history">Nothing behind — press BACK again to exit</string>
-
-    <!-- Mode -->
-    <string name="cursor_mode_on">Cursor mode</string>
-    <string name="native_mode_on">Native focus mode</string>
-
-    <!-- Blocking -->
+    <string name="address_hint">Search or enter URL</string>
+    <string name="clear">Clear</string>
+    <string name="no_history">No previous page</string>
+    <string name="cursor_mode_on">Cursor mode on</string>
+    <string name="native_mode_on">Native mode on — D-pad moves focus</string>
     <string name="blocked_zero">0</string>
-    <string name="blocked_content_description">Blocked items</string>
+    <string name="blocked_content_description">Blocked content</string>
     <string name="blocked_toast">%1$d trackers and ads blocked on this page</string>
 
     <!-- Menu -->
-    <string name="page_menu">Page actions</string>
+    <string name="page_menu">Page menu</string>
     <string name="add_bookmark">Add bookmark</string>
     <string name="bookmarks">Bookmarks</string>
     <string name="history">History</string>
     <string name="zoom_in">Zoom in</string>
     <string name="zoom_out">Zoom out</string>
-    <string name="switch_to_desktop">Desktop site</string>
-    <string name="switch_to_mobile">Mobile site</string>
+    <string name="switch_to_desktop">Switch to desktop site</string>
+    <string name="switch_to_mobile">Switch to mobile site</string>
+    <string name="menu_ua_toggle">Desktop / mobile site</string>
     <string name="clear_browsing_data">Clear browsing data</string>
     <string name="settings">Settings</string>
     <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+
+    <!-- Context menu -->
     <string name="open_in_new_tab">Open in new tab</string>
     <string name="copy_link">Copy link</string>
     <string name="copy_image_address">Copy image address</string>
-    <string name="copied">Copied to clipboard</string>
+    <string name="copied">Copied</string>
     <string name="opened_in_new_tab">Opened in new tab</string>
     <string name="bookmark_added">Bookmark added</string>
     <string name="delete">Delete</string>
-    <string name="clear">Clear</string>
     <string name="clear_bookmarks">Clear bookmarks</string>
     <string name="clear_history">Clear history</string>
     <string name="empty_list">Nothing here yet</string>
 
     <!-- Exit -->
     <string name="exit_confirm_title">Exit TVBrave?</string>
-    <string name="exit_confirm_message">Hold BACK to exit immediately. Do you want to close the browser?</string>
-    <string name="yes">Yes, exit</string>
+    <string name="exit_confirm_message">Close the browser and return to the TV home screen?</string>
+    <string name="yes">Yes</string>
     <string name="no">No</string>
 
-    <!-- Downloads / links -->
+    <!-- Downloads -->
     <string name="download_started">Download started</string>
     <string name="download_failed">Download failed</string>
     <string name="no_app_for_link">No app can open this link</string>
 
+    <!-- Voice search -->
+    <string name="voice_search">Voice search</string>
+    <string name="voice_unavailable">Voice search is not available on this device</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="data_cleared">Browsing data cleared</string>
+
+    <!-- New tab page -->
+    <string name="favorites_title">Favorites</string>
+    <string name="recent_title">Recent</string>
+    <string name="tile_youtube">YouTube</string>
+    <string name="tile_wikipedia">Wikipedia</string>
+    <string name="tile_reddit">Reddit</string>
+    <string name="tile_twitch">Twitch</string>
+    <string name="tile_x">X</string>
+    <string name="tile_brave">Brave Search</string>
+
     <!-- Settings -->
     <string name="settings_title">Settings</string>
-    <string name="setting_search_engine">Search engine</string>
-    <string name="setting_user_agent">User agent</string>
-    <string name="setting_adblock">Ad &amp; tracker blocker</string>
-    <string name="setting_cookies">Block 3rd-party cookies</string>
-    <string name="setting_clear_on_exit">Clear data on exit</string>
-    <string name="setting_cursor_size">Cursor size</string>
-    <string name="setting_cursor_speed">Cursor speed</string>
-    <string name="setting_cursor_color">Cursor color</string>
+    <string name="cat_general">General</string>
+    <string name="cat_cursor">Cursor</string>
+    <string name="cat_privacy">Privacy &amp; Shields</string>
+    <string name="cat_search">Search</string>
+    <string name="cat_appearance">Appearance</string>
+    <string name="cat_about">About</string>
     <string name="on">On</string>
     <string name="off">Off</string>
-    <string name="minus">−</string>
-    <string name="plus">+</string>
-    <string name="color_blue">Blue</string>
-    <string name="color_red">Red</string>
-    <string name="color_green">Green</string>
-    <string name="color_amber">Amber</string>
-    <string name="color_pink">Pink</string>
-    <string name="color_white">White</string>
+
+    <string name="title_desktop_ua">Desktop site by default</string>
+    <string name="desc_desktop_ua">Request desktop versions of websites — usually better on TV.</string>
+    <string name="title_restore_tabs">Restore tabs on launch</string>
+    <string name="desc_restore_tabs">Reopen the pages from your last session.</string>
+
+    <string name="title_cursor_size">Cursor size</string>
+    <string name="desc_cursor_size">Size of the on-screen pointer.</string>
+    <string name="cursor_size_value">Size: %1$.0f dp</string>
+    <string name="title_cursor_speed">Cursor speed</string>
+    <string name="desc_cursor_speed">How fast the pointer moves while holding the D-pad.</string>
+    <string name="cursor_speed_value">Speed: %1$.2fx</string>
+    <string name="title_cursor_color">Cursor color</string>
+    <string name="desc_cursor_color">Pointer colour and click ripple.</string>
+
+    <string name="title_adblock">Ad &amp; tracker blocker</string>
+    <string name="desc_adblock">Block ads and trackers with the bundled filter list.</string>
+    <string name="title_cookies">Block 3rd-party cookies</string>
+    <string name="desc_cookies">Stop cross-site tracking cookies.</string>
+    <string name="title_clear_on_exit">Clear data on exit</string>
+    <string name="desc_clear_on_exit">Wipe cookies, cache and history when TVBrave closes.</string>
+    <string name="title_clear_now">Clear browsing data now</string>
+    <string name="desc_clear_now">Immediately remove cookies and site data.</string>
+
+    <string name="setting_search_engine">Search engine</string>
+    <string name="title_search_engine">Search engine</string>
+    <string name="desc_search_engine">Used for queries typed in the address bar.</string>
+
+    <string name="title_topbar_autohide">Auto-hide top bar</string>
+    <string name="desc_topbar_autohide">Hide the toolbar after 5 seconds of inactivity.</string>
+    <string name="title_blocked_badge">Shields badge</string>
+    <string name="desc_blocked_badge">Show the blocked-ads counter in the toolbar.</string>
+
+    <string name="title_version">Version</string>
+    <string name="desc_version">TVBrave build version.</string>
+    <string name="title_check_update">Check for updates</string>
+    <string name="desc_check_update">Compare with the latest GitHub release.</string>
+    <string name="update_not_checked">Not checked yet</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_failed">Check failed — try again later</string>
+    <string name="update_available">Update available: %1$s — click to open releases</string>
+    <string name="update_up_to_date">Up to date ✓</string>
+    <string name="title_license">License</string>
+    <string name="desc_license">TVBrave is open source (MIT).</string>
+    <string name="license">License</string>
+    <string name="license_text">TVBrave is released under the MIT License.\n\nCopyright (c) 2026 TVBrave contributors.</string>
 </resources>

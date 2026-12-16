@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/SettingCard">
+
+        <LinearLayout style="@style/SettingCardRow">
+
+            <com.example.tvbrave.cursor.CursorView
+                android:id="@+id/cursor_preview"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/bg_cursor_preview" />
+
+            <LinearLayout style="@style/SettingCardTexts">
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_cursor_size" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_cursor_size" />
+
+                <TextView
+                    android:id="@+id/value_cursor_size"
+                    style="@style/SettingCardValue" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sl_cursor_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stepSize="2"
+                    android:value="36"
+                    android:valueFrom="20"
+                    android:valueTo="64"
+                    app:thumbColor="@color/brave_orange"
+                    app:trackColorActive="@color/brave_orange" />
+
+                <TextView
+                    style="@style/SettingCardTitle"
+                    android:text="@string/title_cursor_speed" />
+
+                <TextView
+                    style="@style/SettingCardDesc"
+                    android:text="@string/desc_cursor_speed" />
+
+                <TextView
+                    android:id="@+id/value_cursor_speed"
+                    style="@style/SettingCardValue" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sl_cursor_speed"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stepSize="0.05"
+                    android:value="1"
+                    android:valueFrom="0.5"
+                    android:valueTo="2"
+                    app:thumbColor="@color/brave_orange"
+                    app:trackColorActive="@color/brave_orange" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/SettingCard">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/SettingCardTitle"
+                android:text="@string/title_cursor_color" />
+
+            <TextView
+                style="@style/SettingCardDesc"
+                android:text="@string/desc_cursor_color" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/swatch_0"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="2dp"
+                    android:background="@drawable/bg_swatch" />
+
+                <View
+                    android:id="@+id/swatch_1"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="2dp"
+                    android:background="@drawable/bg_swatch" />
+
+                <View
+                    android:id="@+id/swatch_2"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="2dp"
+                    android:background="@drawable/bg_swatch" />
+
+                <View
+                    android:id="@+id/swatch_3"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="2dp"
+                    android:background="@drawable/bg_swatch" />
+
+                <View
+                    android:id="@+id/swatch_4"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="2dp"
+                    android:background="@drawable/bg_swatch" />
+
+                <View
+                    android:id="@+id/swatch_5"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="2dp"
+                    android:background="@drawable/bg_swatch" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

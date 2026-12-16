@@ -98,12 +98,13 @@ jobs:
         if: failure()
         run: |
           if [ -f /tmp/build.log ]; then
-            grep -E "^(e: |error: |FAILURE: |> .*FAILED|What went wrong:)" /tmp/build.log \
-              | head -40 \
-              | sed 's/%/%25/g' \
-              | while IFS= read -r line; do
-                  echo "::error title=build-log::$line"
-                done
+            MATCHES=$(grep -E "^(e: |error: |ERROR: |FAILURE: |> .*FAILED|What went wrong:|\* What went wrong:|\* Try:|Caused by:)" /tmp/build.log | head -40 || true)
+            if [ -z "$MATCHES" ]; then
+              MATCHES=$(tail -40 /tmp/build.log)
+            fi
+            echo "$MATCHES" | sed 's/%/%25/g' | while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error title=build-log::$line"
+            done
           fi
 
       - name: Rename APK and generate SHA256 checksum
