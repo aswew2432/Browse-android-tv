@@ -2,7 +2,7 @@ package com.example.tvbrave.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.tvbrave.R
@@ -49,7 +49,7 @@ class UrlEntryAdapter(
 class UrlEntryViewHolder(itemView: android.view.View) : RecyclerView.ViewHolder(itemView) {
     private val title: TextView = itemView.findViewById(R.id.entry_title)
     private val url: TextView = itemView.findViewById(R.id.entry_url)
-    val deleteButton: Button = itemView.findViewById(R.id.btn_entry_delete)
+    val deleteButton: ImageButton = itemView.findViewById(R.id.btn_entry_delete)
 
     fun bind(entry: UrlEntry) {
         title.text = entry.title

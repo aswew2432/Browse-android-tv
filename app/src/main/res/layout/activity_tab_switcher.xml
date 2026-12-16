@@ -23,6 +23,8 @@
         <Button
             android:id="@+id/btn_new_tab"
             style="@style/BigButton"
+            android:drawableStart="@drawable/ic_add"
+            android:drawablePadding="10dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/new_tab" />
@@ -30,6 +32,8 @@
         <Button
             android:id="@+id/btn_close_tabs"
             style="@style/BigButton"
+            android:drawableStart="@drawable/ic_close"
+            android:drawablePadding="10dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"

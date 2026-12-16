@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#0B1220</color>
-    <color name="surface">#131C2E</color>
-    <color name="surface_highlight">#1E2A42</color>
-    <color name="text_primary">#F1F5F9</color>
-    <color name="text_secondary">#94A3B8</color>
+    <!-- Brave-inspired palette -->
     <color name="brave_orange">#FB542B</color>
+    <color name="brave_purple">#8B5CF6</color>
     <color name="brave_blue">#3B82F6</color>
-    <color name="focus_ring">#3B82F6</color>
-    <color name="top_bar_bg">#E60B1220</color>
+    <color name="background">#0F172A</color>
+    <color name="surface">#1E293B</color>
+    <color name="surface_highlight">#334155</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="scrim">#B3000000</color>
 </resources>

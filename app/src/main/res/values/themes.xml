@@ -1,69 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.TVBrave" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.TVBrave" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brave_orange</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorSecondary">@color/brave_purple</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorError">@color/brave_orange</item>
+        <item name="android:colorAccent">@color/brave_orange</item>
         <item name="android:windowBackground">@color/background</item>
-        <item name="colorPrimary">@color/brave_blue</item>
-        <item name="colorPrimaryDark">@color/background</item>
-        <item name="colorAccent">@color/brave_blue</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:windowFullscreen">true</item>
-        <item name="android:windowContentTransitions">false</item>
     </style>
 
-    <!-- Top-bar buttons: compact but >= 48dp touch/focus targets. -->
     <style name="ToolbarButton" parent="Widget.AppCompat.Button">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:layout_margin">4dp</item>
-        <item name="android:minWidth">48dp</item>
-        <item name="android:paddingStart">12dp</item>
-        <item name="android:paddingEnd">12dp</item>
-        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:textAllCaps">false</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textAllCaps">false</item>
-    </style>
-
-    <!-- 10-foot list/row buttons. -->
-    <style name="BigButton" parent="Widget.AppCompat.Button">
-        <item name="android:layout_height">56dp</item>
-        <item name="android:minWidth">120dp</item>
-        <item name="android:paddingStart">24dp</item>
-        <item name="android:paddingEnd">24dp</item>
         <item name="android:background">@drawable/bg_button</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">18sp</item>
-        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:minHeight">56dp</item>
     </style>
 
-    <!-- Settings −/+ steppers. -->
-    <style name="StepperButton" parent="Widget.AppCompat.Button">
-        <item name="android:layout_width">56dp</item>
+    <style name="ToolbarIconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>
         <item name="android:layout_margin">4dp</item>
         <item name="android:background">@drawable/bg_button</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">22sp</item>
-        <item name="android:textAllCaps">false</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:tint">@color/text_primary</item>
     </style>
 
-    <style name="SettingLabel">
+    <style name="BigButton" parent="ToolbarButton">
+        <item name="android:textSize">20sp</item>
+        <item name="android:minHeight">72dp</item>
+    </style>
+
+    <!-- Menu side sheet rows -->
+    <style name="MenuRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="MenuRowIcon">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:tint">@color/brave_orange</item>
+    </style>
+
+    <style name="MenuRowLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <!-- New-tab page site tiles -->
+    <style name="SiteTile" parent="Widget.Material3.CardView.Elevated">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_height">88dp</item>
+        <item name="android:layout_margin">8dp</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">20sp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="strokeColor">@color/surface_highlight</item>
+        <item name="strokeWidth">1dp</item>
     </style>
 
-    <style name="SettingValue">
-        <item name="android:layout_width">160dp</item>
-        <item name="android:layout_height">wrap_content</item>
+    <style name="SiteTileLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/brave_orange</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- Settings: sidebar -->
+    <style name="SidebarCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="strokeColor">@color/surface_highlight</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="SidebarRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+    </style>
+
+    <style name="SidebarIcon">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:tint">@color/brave_orange</item>
+    </style>
+
+    <style name="SidebarLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- Settings: content cards -->
+    <style name="SettingCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">16dp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="strokeColor">@color/surface_highlight</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="SettingCardRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">20dp</item>
+    </style>
+
+    <style name="SettingCardIcon">
+        <item name="android:layout_width">34dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:tint">@color/brave_orange</item>
+    </style>
+
+    <style name="SettingCardTexts">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">18dp</item>
+        <item name="android:layout_marginEnd">18dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="SettingCardTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SettingCardDesc">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SettingCardValue">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textColor">@color/brave_orange</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

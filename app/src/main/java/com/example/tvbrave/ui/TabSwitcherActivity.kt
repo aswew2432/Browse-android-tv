@@ -106,7 +106,7 @@ class TabAdapter(
 class TabViewHolder(itemView: android.view.View) : RecyclerView.ViewHolder(itemView) {
     private val title: android.widget.TextView = itemView.findViewById(R.id.tab_title)
     private val url: android.widget.TextView = itemView.findViewById(R.id.tab_url)
-    val closeButton: Button = itemView.findViewById(R.id.btn_close_tab)
+    val closeButton: android.widget.ImageButton = itemView.findViewById(R.id.btn_close_tab)
 
     fun bind(tab: Tab) {
         title.text = tab.title.value

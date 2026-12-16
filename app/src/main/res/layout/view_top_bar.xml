@@ -10,90 +10,135 @@
     android:paddingStart="8dp"
     android:paddingEnd="8dp">
 
-    <Button
+    <ImageButton
         android:id="@+id/btn_back"
-        style="@style/ToolbarButton"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_margin="4dp"
+        style="@style/ToolbarIconButton"
         android:contentDescription="@string/back"
-        android:text="@string/back" />
+        android:src="@drawable/ic_back" />
 
-    <Button
+    <ImageButton
         android:id="@+id/btn_forward"
-        style="@style/ToolbarButton"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_margin="4dp"
+        style="@style/ToolbarIconButton"
         android:contentDescription="@string/forward"
-        android:text="@string/forward" />
+        android:src="@drawable/ic_forward" />
 
-    <Button
+    <ImageButton
         android:id="@+id/btn_reload"
-        style="@style/ToolbarButton"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_margin="4dp"
+        style="@style/ToolbarIconButton"
         android:contentDescription="@string/reload"
-        android:text="@string/reload" />
+        android:src="@drawable/ic_reload" />
 
-    <Button
+    <ImageButton
         android:id="@+id/btn_home"
-        style="@style/ToolbarButton"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_margin="4dp"
+        style="@style/ToolbarIconButton"
         android:contentDescription="@string/home"
-        android:text="@string/home" />
+        android:src="@drawable/ic_home" />
 
-    <EditText
-        android:id="@+id/address_bar"
+    <FrameLayout
+        android:id="@+id/address_bar_wrap"
         android:layout_width="0dp"
         android:layout_height="48dp"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_weight="1"
-        android:background="@drawable/bg_address_bar"
-        android:hint="@string/address_hint"
-        android:imeOptions="actionGo|flagNoExtractUi"
-        android:inputType="textUri"
-        android:maxLines="1"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:singleLine="true"
-        android:textColor="@color/text_primary"
-        android:textColorHint="@color/text_secondary"
-        android:textSize="18sp" />
+        android:layout_weight="1">
 
-    <Button
-        android:id="@+id/blocked_count"
-        style="@style/ToolbarButton"
+        <EditText
+            android:id="@+id/address_bar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_address_bar"
+            android:hint="@string/address_hint"
+            android:imeOptions="actionGo|flagNoExtractUi"
+            android:inputType="textUri"
+            android:maxLines="1"
+            android:paddingStart="18dp"
+            android:paddingEnd="52dp"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="18sp" />
+
+        <ImageButton
+            android:id="@+id/address_clear"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_button"
+            android:contentDescription="@string/clear"
+            android:padding="10dp"
+            android:src="@drawable/ic_clear"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/blocked_badge"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
+        android:layout_height="44dp"
         android:layout_margin="4dp"
-        android:background="@drawable/bg_address_bar"
-        android:contentDescription="@string/blocked_content_description"
-        android:minWidth="48dp"
-        android:text="@string/blocked_zero"
-        android:textColor="@color/brave_orange" />
+        android:background="@drawable/bg_badge"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="14dp">
 
-    <Button
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@string/blocked_content_description"
+            android:src="@drawable/ic_shield"
+            android:tint="@color/brave_orange" />
+
+        <TextView
+            android:id="@+id/blocked_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/blocked_zero"
+            android:textColor="@color/brave_orange"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/btn_tabs"
-        style="@style/ToolbarButton"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:layout_margin="4dp"
-        android:contentDescription="@string/tabs"
-        android:minWidth="80dp"
-        android:text="@string/tabs_count_placeholder" />
+        android:background="@drawable/bg_button"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="14dp">
 
-    <Button
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@string/tabs"
+            android:src="@drawable/ic_tabs"
+            android:tint="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tabs_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/blocked_zero"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btn_mic"
+        style="@style/ToolbarIconButton"
+        android:contentDescription="@string/voice_search"
+        android:src="@drawable/ic_mic" />
+
+    <ImageButton
         android:id="@+id/btn_menu"
-        style="@style/ToolbarButton"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_margin="4dp"
+        style="@style/ToolbarIconButton"
         android:contentDescription="@string/menu"
-        android:text="@string/menu" />
+        android:src="@drawable/ic_menu" />
 
 </LinearLayout>
