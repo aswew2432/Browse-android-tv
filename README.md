@@ -74,16 +74,64 @@ you expect from a modern browser, tuned for the couch.
 | Input | Cursor Mode (default) | Native Focus Mode |
 | --- | --- | --- |
 | D-pad ↑ ↓ ← → | Move cursor (hold to accelerate) | Navigate focus / scroll page |
-| OK / ENTER | Left click at cursor | Activate focused item |
+| OK (CENTER) / gamepad A | Left click at cursor | Activate focused item |
+| ENTER (keyboard) | Passes through to text fields | Activate focused item |
 | Hold OK | Long-press / context menu | Long-press |
 | Cursor at top/bottom edge + ↑/↓ | Scroll the page | — |
 | MEDIA_PLAY_PAUSE or MENU | Toggle ⇄ Native Focus Mode | Toggle ⇄ Cursor Mode |
 | BACK | Back in history | Back in history |
 | Hold BACK (0.7 s) or BACK at page root | Exit confirmation dialog | Exit confirmation dialog |
 | BACK during fullscreen video | Exit fullscreen | Exit fullscreen |
+| RED key | New tab | New tab |
+| GREEN key | Bookmarks | Bookmarks |
+| YELLOW key | History | History |
+| BLUE key | Settings | Settings |
+
+Remote mic button: voice search (when the device has a speech recognizer).
+Address bar: focus selects all, ENTER searches, the ✕ button clears.
 
 Mouse (USB/Bluetooth): move = cursor follows, left click = click,
 right click = context menu, wheel = scroll.
+
+## Changelog
+
+### v1.0.4
+- **Fixed: searching a second time.** The top bar no longer auto-hides while
+  the address bar is being edited, focusing the address bar selects all
+  (typing replaces the old URL instead of appending), ENTER/IME-GO can no
+  longer double-fire one submission, and ENTER now reaches web text fields so
+  a page's own search box works. The top bar pushes the page down instead of
+  covering it. The address bar got a clear (✕) button.
+- **Settings redesigned** as a two-pane TV layout: category sidebar
+  (General / Cursor / Privacy & Shields / Search / Appearance / About),
+  rounded cards with icons, Material 3 dark theme with Brave-orange accents,
+  cursor speed/size sliders with a live pointer preview, colour swatches and
+  an engine picker. Strong D-pad focus (scale 1.05 + glowing border).
+  BACK returns to the sidebar before exiting.
+- **UI polish:** vector-icon top bar, pill address bar, Shields badge with
+  the blocked count, styled menu side sheet (replaces the dialog menu),
+  a new-tab page (search + favourites + recent history), restyled tab
+  switcher / bookmarks / history cards, cursor soft shadow and click ripple,
+  slimmer progress bar.
+- **Extras:** colour-key shortcuts (RED new tab, GREEN bookmarks, YELLOW
+  history, BLUE settings), voice search, restore tabs on launch, GitHub
+  update check on the About screen.
+
+### v1.0.3
+- Release workflow: treat a blank `KEYSTORE_FILE` as missing so fallback
+  signing works without GitHub Secrets. Build-log annotations on failure.
+
+### v1.0.2
+- Release workflow: always publish an APK — debug (fallback) signing when
+  the keystore secrets are not configured.
+
+### v1.0.1
+- README screenshots use the committed banner and icon.
+
+### v1.0.0
+- Initial release: TV browser with remote cursor overlay, tabs, bookmarks,
+  history, Brave Search default, ad-block, HTTPS upgrade, cookie blocking,
+  fullscreen video, downloads, zoom and desktop UA.
 
 ## Build instructions
 
