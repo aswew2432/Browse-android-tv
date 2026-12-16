@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/top_bar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -87,7 +88,7 @@
             android:layout_height="24dp"
             android:contentDescription="@string/blocked_content_description"
             android:src="@drawable/ic_shield"
-            android:tint="@color/brave_orange" />
+            app:tint="@color/brave_orange" />
 
         <TextView
             android:id="@+id/blocked_count"
@@ -116,7 +117,7 @@
             android:layout_height="22dp"
             android:contentDescription="@string/tabs"
             android:src="@drawable/ic_tabs"
-            android:tint="@color/text_primary" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:id="@+id/tabs_count"
