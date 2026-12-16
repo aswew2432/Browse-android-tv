@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/top_bar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_top_bar"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <Button
+        android:id="@+id/btn_back"
+        style="@style/ToolbarButton"
+        android:contentDescription="@string/back"
+        android:text="@string/back" />
+
+    <Button
+        android:id="@+id/btn_forward"
+        style="@style/ToolbarButton"
+        android:contentDescription="@string/forward"
+        android:text="@string/forward" />
+
+    <Button
+        android:id="@+id/btn_reload"
+        style="@style/ToolbarButton"
+        android:contentDescription="@string/reload"
+        android:text="@string/reload" />
+
+    <Button
+        android:id="@+id/btn_home"
+        style="@style/ToolbarButton"
+        android:contentDescription="@string/home"
+        android:text="@string/home" />
+
+    <EditText
+        android:id="@+id/address_bar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_address_bar"
+        android:hint="@string/address_hint"
+        android:imeOptions="actionGo|flagNoExtractUi"
+        android:inputType="textUri"
+        android:maxLines="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:singleLine="true"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/blocked_count"
+        style="@style/ToolbarButton"
+        android:background="@drawable/bg_address_bar"
+        android:contentDescription="@string/blocked_content_description"
+        android:minWidth="48dp"
+        android:text="@string/blocked_zero"
+        android:textColor="@color/brave_orange" />
+
+    <Button
+        android:id="@+id/btn_tabs"
+        style="@style/ToolbarButton"
+        android:contentDescription="@string/tabs"
+        android:minWidth="80dp"
+        android:text="@string/tabs_count_placeholder" />
+
+    <Button
+        android:id="@+id/btn_menu"
+        style="@style/ToolbarButton"
+        android:contentDescription="@string/menu"
+        android:text="@string/menu" />
+
+</LinearLayout>
