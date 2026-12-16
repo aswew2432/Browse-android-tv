@@ -117,7 +117,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     // ---- Tabs ----
 
     fun newTab(url: String? = null): Tab =
-        TabManager.createTab(getApplication(), url)
+        TabManager.createTab(getApplication<Application>(), url)
 
     fun closeTab(id: String) {
         TabManager.closeTab(id)

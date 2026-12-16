@@ -63,7 +63,7 @@ class TabSwitcherViewModel(application: android.app.Application) : AndroidViewMo
     val tabs: StateFlow<List<Tab>> = TabManager.tabs
 
     fun newTab() {
-        TabManager.createTab(getApplication(), null)
+        TabManager.createTab(getApplication<android.app.Application>(), null)
     }
 
     fun selectTab(id: String) {

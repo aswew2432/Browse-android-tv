@@ -30,20 +30,31 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_search_engine" />
 
             <Button
                 android:id="@+id/btn_search_engine_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_search_engine"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btn_search_engine_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 
@@ -57,20 +68,31 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_user_agent" />
 
             <Button
                 android:id="@+id/btn_ua_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_ua"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btn_ua_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 
@@ -84,20 +106,31 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_adblock" />
 
             <Button
                 android:id="@+id/btn_adblock_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_adblock"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btn_adblock_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 
@@ -111,20 +144,31 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_cookies" />
 
             <Button
                 android:id="@+id/btn_cookies_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_cookies"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btn_cookies_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 
@@ -138,20 +182,31 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_clear_on_exit" />
 
             <Button
                 android:id="@+id/btn_clear_on_exit_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_clear_on_exit"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btn_clear_on_exit_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 
@@ -165,20 +220,31 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_cursor_size" />
 
             <Button
                 android:id="@+id/btn_cursor_size_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_cursor_size"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btn_cursor_size_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 
@@ -192,20 +258,31 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_cursor_speed" />
 
             <Button
                 android:id="@+id/btn_cursor_speed_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_cursor_speed"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btn_cursor_speed_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 
@@ -219,16 +296,24 @@
 
             <TextView
                 style="@style/SettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/setting_cursor_color" />
 
             <Button
                 android:id="@+id/btn_cursor_color_minus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/minus" />
 
             <TextView
                 android:id="@+id/value_cursor_color"
-                style="@style/SettingValue" />
+                style="@style/SettingValue"
+                android:layout_width="160dp"
+                android:layout_height="wrap_content" />
 
             <View
                 android:id="@+id/preview_cursor_color"
@@ -240,6 +325,9 @@
             <Button
                 android:id="@+id/btn_cursor_color_plus"
                 style="@style/StepperButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:layout_margin="4dp"
                 android:text="@string/plus" />
         </LinearLayout>
 

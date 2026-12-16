@@ -29,19 +29,6 @@ class Tab(
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading
 
-    val engine: WebViewEngine = WebViewEngine(context, engineListener)
-
-    init {
-        val url = initialUrl
-        if (url != null) {
-            engine.loadUrl(url)
-        }
-    }
-
-    fun destroy() {
-        engine.destroy()
-    }
-
     private val engineListener = object : BrowserEngine.Listener {
         override fun onProgressChanged(progress: Int) {
             TabManager.onProgress(this@Tab, progress)
@@ -96,6 +83,19 @@ class Tab(
         override fun onNewWindowRequested(url: String) {
             TabManager.onNewWindow(this@Tab, url)
         }
+    }
+
+    val engine: WebViewEngine = WebViewEngine(context, engineListener)
+
+    init {
+        val url = initialUrl
+        if (url != null) {
+            engine.loadUrl(url)
+        }
+    }
+
+    fun destroy() {
+        engine.destroy()
     }
 
     companion object {

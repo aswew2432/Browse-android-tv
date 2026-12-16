@@ -32,7 +32,21 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run lint, unit tests and debug build
-        run: ./gradlew lintDebug testDebugUnitTest assembleDebug
+        run: |
+          set -o pipefail
+          ./gradlew lintDebug testDebugUnitTest assembleDebug 2>&1 | tee /tmp/build.log
+
+      - name: Publish build errors as annotations
+        if: failure()
+        run: |
+          if [ -f /tmp/build.log ]; then
+            grep -E "^(e: |error: |FAILURE: |> Task .* FAILED|> .*failed|What went wrong:)" /tmp/build.log \
+              | head -40 \
+              | sed 's/%/%25/g' \
+              | while IFS= read -r line; do
+                  echo "::error title=build-log::$line"
+                done
+          fi
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4

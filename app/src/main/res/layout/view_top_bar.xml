@@ -13,24 +13,36 @@
     <Button
         android:id="@+id/btn_back"
         style="@style/ToolbarButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
         android:contentDescription="@string/back"
         android:text="@string/back" />
 
     <Button
         android:id="@+id/btn_forward"
         style="@style/ToolbarButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
         android:contentDescription="@string/forward"
         android:text="@string/forward" />
 
     <Button
         android:id="@+id/btn_reload"
         style="@style/ToolbarButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
         android:contentDescription="@string/reload"
         android:text="@string/reload" />
 
     <Button
         android:id="@+id/btn_home"
         style="@style/ToolbarButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
         android:contentDescription="@string/home"
         android:text="@string/home" />
 
@@ -56,6 +68,9 @@
     <Button
         android:id="@+id/blocked_count"
         style="@style/ToolbarButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
         android:background="@drawable/bg_address_bar"
         android:contentDescription="@string/blocked_content_description"
         android:minWidth="48dp"
@@ -65,6 +80,9 @@
     <Button
         android:id="@+id/btn_tabs"
         style="@style/ToolbarButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
         android:contentDescription="@string/tabs"
         android:minWidth="80dp"
         android:text="@string/tabs_count_placeholder" />
@@ -72,6 +90,9 @@
     <Button
         android:id="@+id/btn_menu"
         style="@style/ToolbarButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
         android:contentDescription="@string/menu"
         android:text="@string/menu" />
 
