@@ -13,13 +13,14 @@ you expect from a modern browser, tuned for the couch.
 
 ## Screenshots
 
-| TV launcher banner | App icon |
-| --- | --- |
-| ![TVBrave banner](app/src/main/res/drawable-xhdpi/tv_banner.png) | ![TVBrave icon](app/src/main/res/mipmap-xxxhdpi/ic_launcher.png) |
+<!-- screenshots/placeholder -->
+| Home / browsing | Tab switcher | Settings |
+| --- | --- | --- |
+| ![browsing](docs/screenshots/browsing.png) | ![tabs](docs/screenshots/tabs.png) | ![settings](docs/screenshots/settings.png) |
 
-> Device screenshots (browsing, tab switcher, settings) will be added after the
-> first on-device capture; see the feature list below for what they show. The TV
-> launcher banner (320×180) and app icon ship with the repo.
+> Screenshots are placeholders until the first device capture. The TV
+> launcher banner and app icon ship with the repo
+> (`app/src/main/res/drawable-xhdpi/tv_banner.png`, `mipmap-*/ic_launcher.png`).
 
 ## Features
 
