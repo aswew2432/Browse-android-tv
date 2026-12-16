@@ -40,7 +40,7 @@ jobs:
         if: failure()
         run: |
           if [ -f /tmp/build.log ]; then
-            MATCHES=$(grep -inE "\berror\b|what went wrong|task .* failed|FAILURE" /tmp/build.log | head -50 || true)
+            MATCHES=$(grep -inE "^e: |\berror\b|what went wrong|task .* failed|FAILURE" /tmp/build.log | head -50 || true)
             if [ -z "$MATCHES" ]; then
               # Fallback: annotate the tail of the log so the failure detail is visible.
               MATCHES=$(tail -40 /tmp/build.log)
