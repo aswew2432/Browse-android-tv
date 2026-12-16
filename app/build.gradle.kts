@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.tvbrave"
         minSdk = 21
         targetSdk = 34
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
