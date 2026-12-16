@@ -35,16 +35,35 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Verify signing secrets are configured
+      - name: Determine signing mode
+        id: signing
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::KEYSTORE_BASE64 secret is not set. Add the signing secrets described in the README first."
-            exit 1
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+            echo "keystore_file=${RUNNER_TEMP}/tvbrave-release.keystore" >> "$GITHUB_OUTPUT"
+            echo "keystore_type=pkcs12" >> "$GITHUB_OUTPUT"
+            echo "Signing with the configured release keystore."
+          else
+            echo "mode=fallback" >> "$GITHUB_OUTPUT"
+            echo "keystore_file=" >> "$GITHUB_OUTPUT"
+            echo "keystore_type=" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Release signing::KEYSTORE_BASE64 is not set - signing this release with the cached CI fallback key. Add the signing secrets described in the README and re-run this workflow to sign with the official release key."
           fi
 
-      - name: Decode keystore
+      # The fallback key is the standard debug keystore, generated once by the
+      # Android Gradle plugin and cached so the signature stays stable across
+      # releases until real signing secrets are configured.
+      - name: Restore CI fallback keystore
+        if: steps.signing.outputs.mode == 'fallback'
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: tvbrave-fallback-signing-v1
+
+      - name: Decode release keystore
+        if: steps.signing.outputs.mode == 'release'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
@@ -66,8 +85,8 @@ jobs:
 
       - name: Build signed release APK
         env:
-          KEYSTORE_FILE: ${{ runner.temp }}/tvbrave-release.keystore
-          KEYSTORE_TYPE: pkcs12
+          KEYSTORE_FILE: ${{ steps.signing.outputs.keystore_file }}
+          KEYSTORE_TYPE: ${{ steps.signing.outputs.keystore_type }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -82,11 +101,26 @@ jobs:
           sha256sum "TVBrave-${VERSION}.apk" > "TVBrave-${VERSION}.apk.sha256"
           cat "TVBrave-${VERSION}.apk.sha256"
 
+      - name: Compose release notes
+        id: notes
+        run: |
+          if [ "${{ steps.signing.outputs.mode }}" = "fallback" ]; then
+            {
+              echo "body<<BODYEOF"
+              echo "> ⚠️ **Signed with the CI fallback key.** The signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) are not configured yet, so this APK is signed with a cached per-repo CI key. Add the secrets described in the README and re-run this workflow to re-publish the same version signed with the official release key. Without the release key, app updates will require uninstall/reinstall once the signing key changes."
+              echo ""
+              echo "BODYEOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "body=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
           name: TVBrave v${{ steps.version.outputs.version }}
+          body: ${{ steps.notes.outputs.body }}
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
