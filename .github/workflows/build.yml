@@ -40,12 +40,24 @@ jobs:
         if: failure()
         run: |
           if [ -f /tmp/build.log ]; then
-            grep -E "^(e: |error: |FAILURE: |> Task .* FAILED|> .*failed|What went wrong:)" /tmp/build.log \
+            grep -E "^(e: |error: |FAILURE: |> .*FAILED|What went wrong:)" /tmp/build.log \
               | head -40 \
               | sed 's/%/%25/g' \
               | while IFS= read -r line; do
                   echo "::error title=build-log::$line"
                 done
+          fi
+          if ls app/build/test-results/testDebugUnitTest/*.xml >/dev/null 2>&1; then
+            python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
+              root = ET.parse(f).getroot()
+              for case in root.iter('testcase'):
+                  for fail in case.findall('failure'):
+                      msg = (fail.get('message') or '').replace('\n', ' ')[:300]
+                      print('::error title=test::%s.%s: %s' % (case.get('classname'), case.get('name'), msg))
+          PY
           fi
 
       - name: Upload debug APK

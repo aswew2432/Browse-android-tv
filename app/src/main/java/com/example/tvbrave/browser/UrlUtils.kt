@@ -56,7 +56,8 @@ object UrlUtils {
     fun searchUrl(query: String, searchTemplate: String): String =
         searchTemplate.replace("%s", urlEncode(query))
 
-    fun urlEncode(value: String): String = URLEncoder.encode(value, "UTF-8")
+    fun urlEncode(value: String): String =
+        URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 
     /** HTTPS upgrade: "try https:// first". */
     fun upgradeToHttps(url: String): String =
@@ -79,9 +80,18 @@ object UrlUtils {
         null
     }
 
-    /** e.g. "news.bbc.co.uk" -> "bbc.co.uk" (approximate, last two labels). */
+    /** e.g. "news.bbc.co.uk" -> "bbc.co.uk" (handles common two-part TLDs). */
     fun baseDomain(host: String): String {
         val labels = host.lowercase().split('.')
-        return if (labels.size <= 2) host.lowercase() else labels.takeLast(2).joinToString(".")
+        if (labels.size <= 2) return host.lowercase()
+        val tld = labels[labels.size - 1]
+        val secondLevel = labels[labels.size - 2]
+        val twoPartTld = tld.length == 2 &&
+            secondLevel in setOf("co", "com", "net", "org", "gov", "ac", "edu")
+        return if (twoPartTld && labels.size >= 3) {
+            labels.takeLast(3).joinToString(".")
+        } else {
+            labels.takeLast(2).joinToString(".")
+        }
     }
 }
