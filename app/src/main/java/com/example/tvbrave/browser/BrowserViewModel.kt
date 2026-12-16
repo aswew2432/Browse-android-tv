@@ -34,6 +34,11 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     val currentTabId: StateFlow<String?> = TabManager.currentTabId
 
+    /** Recent history rows for the new-tab page. */
+    val recentHistory: StateFlow<List<HistoryEntry>> =
+        historyRepository.observeRecent()
+            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
     val currentTab: StateFlow<Tab?> =
         combine(TabManager.tabs, TabManager.currentTabId) { list, id ->
             list.firstOrNull { it.id == id }
@@ -122,7 +127,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     fun closeTab(id: String) {
         TabManager.closeTab(id)
         if (TabManager.tabs.value.isEmpty()) {
-            newTab(homeUrl())
+            newTab(null)
         }
     }
 
@@ -135,7 +140,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     // ---- Navigation ----
 
     fun loadInCurrentTab(text: String) {
-        val tab = currentTab.value ?: newTab(homeUrl())
+        val tab = currentTab.value ?: newTab(null)
         val url = UrlUtils.normalize(text, settings.searchEngine.template)
         tab.engine.loadUrl(url)
     }
@@ -163,11 +168,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun homeUrl(): String = settings.homeUrl()
-
-    fun openHome() {
-        val tab = currentTab.value ?: newTab(null)
-        tab.engine.loadUrl(homeUrl())
-    }
 
     fun zoomIn() {
         currentTab.value?.engine?.zoomIn()
